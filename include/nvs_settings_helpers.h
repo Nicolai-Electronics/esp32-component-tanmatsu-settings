@@ -21,3 +21,6 @@ esp_err_t nvs_settings_get_percentage(const char* key, uint8_t default_value, ui
 esp_err_t nvs_settings_set_percentage(const char* key, uint8_t percentage);
 esp_err_t nvs_settings_get_string(const char* key, const char* default_value, char* out_value, size_t max_length);
 esp_err_t nvs_settings_set_string(const char* key, const char* value);
+
+// Removes a setting (ESP_OK if it was not stored)
+esp_err_t nvs_settings_erase(const char* key);

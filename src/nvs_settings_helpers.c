@@ -261,3 +261,22 @@ esp_err_t nvs_settings_set_string(const char* key, const char* value) {
     nvs_close(nvs_handle);
     return res;
 }
+
+esp_err_t nvs_settings_erase(const char* key) {
+    if (key == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    nvs_handle_t nvs_handle;
+    esp_err_t    res = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &nvs_handle);
+    if (res != ESP_OK) {
+        return res;
+    }
+    res = nvs_erase_key(nvs_handle, key);
+    if (res == ESP_ERR_NVS_NOT_FOUND) {
+        res = ESP_OK;  // Nothing to remove
+    } else if (res == ESP_OK) {
+        res = nvs_commit(nvs_handle);
+    }
+    nvs_close(nvs_handle);
+    return res;
+}
