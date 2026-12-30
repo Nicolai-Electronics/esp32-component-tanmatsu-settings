@@ -21,8 +21,8 @@ esp_err_t nvs_settings_set_theme_accent(uint32_t color) {
     return nvs_settings_set_u32("theme.accent", color);
 }
 
-esp_err_t nvs_settings_get_theme_dark(bool* out_dark) {
-    return nvs_settings_get_bool("theme.dark", true, out_dark);
+esp_err_t nvs_settings_get_theme_dark(bool default_dark, bool* out_dark) {
+    return nvs_settings_get_bool("theme.dark", default_dark, out_dark);
 }
 
 esp_err_t nvs_settings_set_theme_dark(bool dark) {

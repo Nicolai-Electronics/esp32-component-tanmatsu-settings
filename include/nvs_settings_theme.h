@@ -17,7 +17,7 @@ esp_err_t nvs_settings_get_theme_base(uint32_t* out_color);
 esp_err_t nvs_settings_set_theme_base(uint32_t color);
 esp_err_t nvs_settings_get_theme_accent(uint32_t* out_color);
 esp_err_t nvs_settings_set_theme_accent(uint32_t color);
-esp_err_t nvs_settings_get_theme_dark(bool* out_dark);
+esp_err_t nvs_settings_get_theme_dark(bool default_dark, bool* out_dark);
 esp_err_t nvs_settings_set_theme_dark(bool dark);
 
 // GUI scale in percent (100 = normal size)
